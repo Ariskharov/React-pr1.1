@@ -31,3 +31,8 @@ header .nav-link:hover {
   color: #c5f6a9 !important;
 }
 
+.play-btn-header {
+  font-family: "Press Start 2P", "Montserrat", "Segoe UI", sans-serif !important;
+  font-size: 0.7rem !important;
+}
+

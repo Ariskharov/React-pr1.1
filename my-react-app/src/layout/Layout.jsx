@@ -11,12 +11,20 @@ export default function Layout() {
           </NavLink>
           <nav className="d-flex gap-3">
             <a
-              className="btn btn-success fw-semibold px-4"
-              href="https://www.minecraft.net/"
+              className="btn btn-success fw-semibold px-4 play-btn-header"
+              href="https://classic.minecraft.net/"
               target="_blank"
               rel="noreferrer"
             >
               Играть
+            </a>
+            <a
+              className="btn btn-success fw-semibold px-4 play-btn-header"
+              href="/deepseek_html_20251205_adfee8 (3).html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Играть js
             </a>
           </nav>
         </div>
