@@ -2,6 +2,7 @@ import { useMemo, useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./PostList.css";
 import minecraftPosts from "./minecraftPosts.json";
+import { addToBasket } from "../services/basketApi";
 
 export default function PostList() {
   const [posts, setPosts] = useState([]);
@@ -18,6 +19,17 @@ export default function PostList() {
   }, []);
 
   const curatedPosts = useMemo(() => posts.slice(0, 12), [posts]);
+
+  const handleAddToBasket = (post) => {
+    const item = {
+      name: post.title,
+      description: post.body,
+      price: Math.floor(Math.random() * 5000) + 500,
+      quantity: 1
+    };
+    addToBasket(item);
+    alert("Товар добавлен в корзину!");
+  };
 
   return (
     <div className="post-list-page">
@@ -95,13 +107,27 @@ export default function PostList() {
                     <p className="card-text text-white-50 flex-grow-1">
                       {post.body.slice(0, 120)}...
                     </p>
-                    <div className="d-flex align-items-center justify-content-between mt-3">
-                      <span className="badge text-bg-success-subtle text-success fw-semibold">
-                        Survival
-                      </span>
-                      <Link className="btn btn-success btn-sm" to={`/post/${post.id}`}>
-                        Читать подробнее
-                      </Link>
+                    <div className="d-flex flex-column gap-2 mt-3">
+                      <div className="d-flex align-items-center justify-content-between">
+                        <span className="badge text-bg-success-subtle text-success fw-semibold">
+                          Survival
+                        </span>
+                        <span className="text-success fw-bold">
+                          {Math.floor(Math.random() * 5000) + 500} сом
+                        </span>
+                      </div>
+                      <div className="d-flex gap-2">
+                        <Link className="btn btn-success btn-sm flex-grow-1" to={`/post/${post.id}`}>
+                          Читать подробнее
+                        </Link>
+                        <button
+                          className="btn btn-outline-success btn-sm"
+                          onClick={() => handleAddToBasket(post)}
+                          title="Добавить в корзину"
+                        >
+                          🛒
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </article>

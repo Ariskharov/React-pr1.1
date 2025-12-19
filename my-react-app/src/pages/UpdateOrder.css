@@ -1,0 +1,119 @@
+.update-order-page {
+  background-color: transparent;
+}
+
+.update-order-card {
+  background: #262423;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(140, 255, 99, 0.25);
+  box-shadow: 0 15px 35px rgba(8, 25, 4, 0.55);
+  padding: 2.5rem;
+}
+
+.update-order-card .form-control,
+.update-order-card .form-select {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(140, 255, 99, 0.2);
+  color: #ffffff;
+}
+
+.update-order-card .form-control:focus,
+.update-order-card .form-select:focus {
+  background: rgba(0, 0, 0, 0.4);
+  border-color: rgba(140, 255, 99, 0.5);
+  color: #ffffff;
+  box-shadow: 0 0 0 0.2rem rgba(140, 255, 99, 0.25);
+}
+
+.order-info {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+.order-info .info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(140, 255, 99, 0.1);
+}
+
+.order-info .info-row:last-child {
+  border-bottom: none;
+}
+
+.order-info .label {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.order-info .value {
+  color: #c9ffb0;
+  text-align: right;
+}
+
+.status-badge {
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.status-pending {
+  background-color: rgba(255, 193, 7, 0.2);
+  color: #ffc107;
+  border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.status-confirmed {
+  background-color: rgba(13, 110, 253, 0.2);
+  color: #0d6efd;
+  border: 1px solid rgba(13, 110, 253, 0.3);
+}
+
+.status-shipped {
+  background-color: rgba(111, 66, 193, 0.2);
+  color: #6f42c1;
+  border: 1px solid rgba(111, 66, 193, 0.3);
+}
+
+.status-delivered {
+  background-color: rgba(25, 135, 84, 0.2);
+  color: #198754;
+  border: 1px solid rgba(25, 135, 84, 0.3);
+}
+
+.status-cancelled {
+  background-color: rgba(220, 53, 69, 0.2);
+  color: #dc3545;
+  border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.order-items-card {
+  background: #262423;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(140, 255, 99, 0.25);
+  box-shadow: 0 15px 35px rgba(8, 25, 4, 0.55);
+  padding: 2rem;
+  position: sticky;
+  top: 2rem;
+}
+
+.order-items-list {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.order-item-summary {
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(140, 255, 99, 0.1);
+}
+
+.order-item-summary:last-child {
+  border-bottom: none;
+}
+
+.order-total {
+  border-top: 2px solid rgba(140, 255, 99, 0.3) !important;
+}
+

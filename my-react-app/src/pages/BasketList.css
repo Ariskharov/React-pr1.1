@@ -1,0 +1,36 @@
+.basket-list-page {
+  background-color: transparent;
+}
+
+.basket-item-card {
+  background: #262423;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(140, 255, 99, 0.25);
+  box-shadow: 0 15px 35px rgba(8, 25, 4, 0.55);
+  padding: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.basket-item-card:hover {
+  background: #3d3938;
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(9, 28, 6, 0.65);
+}
+
+.basket-empty-card {
+  background: #262423;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(140, 255, 99, 0.25);
+  padding: 4rem 2rem;
+  box-shadow: 0 15px 35px rgba(8, 25, 4, 0.55);
+}
+
+.basket-summary-card {
+  background: #262423;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(140, 255, 99, 0.25);
+  box-shadow: 0 15px 35px rgba(8, 25, 4, 0.55);
+  padding: 2rem;
+  margin-top: 2rem;
+}
+

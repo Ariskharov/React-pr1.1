@@ -10,6 +10,18 @@ export default function Layout() {
             Minecraft Hub
           </NavLink>
           <nav className="d-flex gap-3">
+            <NavLink
+              className="btn btn-outline-success fw-semibold px-4"
+              to="/orders"
+            >
+              📦 Заказы
+            </NavLink>
+            <NavLink
+              className="btn btn-outline-success fw-semibold px-4"
+              to="/basket"
+            >
+              🛒 Корзина
+            </NavLink>
             <a
               className="btn btn-success fw-semibold px-4 play-btn-header"
               href="https://classic.minecraft.net/"

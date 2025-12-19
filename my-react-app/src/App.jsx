@@ -1,6 +1,11 @@
 import { Routes, Route } from "react-router-dom";
 import PostList from "./pages/PostList";
 import PostDetail from "./pages/PostDetail";
+import BasketList from "./pages/BasketList";
+import BasketDetail from "./pages/BasketDetail";
+import CreateOrder from "./pages/CreateOrder";
+import UpdateOrder from "./pages/UpdateOrder";
+import OrderList from "./pages/OrderList";
 import Layout from "./layout/Layout";
 
 
@@ -12,6 +17,11 @@ export default function App() {
 
       <Route  index  element={<PostList />} />
       <Route path="/post/:id" element={<PostDetail />} />
+      <Route path="/basket" element={<BasketList />} />
+      <Route path="/basket/:id" element={<BasketDetail />} />
+      <Route path="/create-order" element={<CreateOrder />} />
+      <Route path="/orders" element={<OrderList />} />
+      <Route path="/update-order/:id" element={<UpdateOrder />} />
 
       </Route>
 

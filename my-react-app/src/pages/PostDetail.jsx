@@ -2,6 +2,7 @@ import { useParams, Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import "./PostDetail.css";
 import minecraftPosts from "./minecraftPosts.json";
+import { addToBasket } from "../services/basketApi";
 
 export default function PostDetail() {
   const { id } = useParams();
@@ -16,6 +17,17 @@ export default function PostDetail() {
 
     return () => clearTimeout(timer);
   }, [numericId]);
+
+  const handleAddToBasket = () => {
+    const item = {
+      name: postEntry.title,
+      description: postEntry.body,
+      price: Math.floor(Math.random() * 5000) + 500,
+      quantity: 1
+    };
+    addToBasket(item);
+    alert("Товар добавлен в корзину!");
+  };
 
   if (!postEntry) {
     return (
@@ -39,6 +51,9 @@ export default function PostDetail() {
               <p className="detail-text">{postEntry.body}</p>
               <div className="detail-badges mt-4">
                 <span className="badge text-bg-success me-2">⛏️ Adventures</span>
+                <span className="text-success fw-bold ms-3">
+                  {Math.floor(Math.random() * 5000) + 500} сом
+                </span>
               </div>
             </div>
           </article>
@@ -46,6 +61,9 @@ export default function PostDetail() {
             <Link className="btn btn-outline-light" to="/">
               ← Вернуться к пост-листу
             </Link>
+            <button className="btn btn-success" onClick={handleAddToBasket}>
+              🛒 Добавить в корзину
+            </button>
           </div>
         </div>
       </div>
