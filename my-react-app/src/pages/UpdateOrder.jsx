@@ -23,11 +23,11 @@ export default function UpdateOrder() {
   const validatePhone = (phone) => {
     const phoneRegex = /^\+996\d{9}$/;
     const cleanedPhone = phone.replace(/\s|-/g, "");
-    
+
     if (!phoneRegex.test(cleanedPhone)) {
       return "Номер должен быть в формате +996 XXX XX-XX-XX";
     }
-    
+
     return "";
   };
 
@@ -52,32 +52,32 @@ export default function UpdateOrder() {
 
   const handleChange = (e) => {
     let value = e.target.value;
-    
+
     if (e.target.name === "phone") {
       if (!value.startsWith("+996")) {
         value = "+996";
       }
-      
+
       const prefix = "+996";
       const afterPrefix = value.substring(4);
       const digitsOnly = afterPrefix.replace(/\D/g, "");
-      
+
       if (digitsOnly.length <= 9) {
         value = prefix + digitsOnly;
       } else {
         value = prefix + digitsOnly.substring(0, 9);
       }
-      
+
       if (value.length < 4) {
         value = "+996";
       }
     }
-    
+
     setFormData({
       ...formData,
       [e.target.name]: value
     });
-    
+
     if (e.target.name === "phone") {
       const error = validatePhone(value);
       setPhoneError(error);
@@ -86,14 +86,14 @@ export default function UpdateOrder() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     const phoneValidationError = validatePhone(formData.phone);
     if (phoneValidationError) {
       setPhoneError(phoneValidationError);
       alert(phoneValidationError);
       return;
     }
-    
+
     setIsSubmitting(true);
 
     setTimeout(() => {
@@ -146,7 +146,7 @@ export default function UpdateOrder() {
             <div className="d-flex justify-content-between align-items-center mb-4">
               <h1 className="h2 text-success fw-bold">Заказ #{order.id}</h1>
               <div className="d-flex gap-2">
-                <Link className="btn btn-outline-light" to="/orders">
+                <Link className="btn btn-outline-success" to="/orders">
                   ← К заказам
                 </Link>
                 {!isEditing && (
@@ -165,10 +165,10 @@ export default function UpdateOrder() {
                 <div className="update-order-card">
                   {isEditing ? (
                     <>
-                      <h3 className="h4 text-white mb-4">Редактирование заказа</h3>
+                      <h3 className="h4 mb-4">Редактирование заказа</h3>
                       <form onSubmit={handleSubmit}>
                         <div className="mb-3">
-                          <label className="form-label text-white">Имя</label>
+                          <label className="form-label">Имя</label>
                           <input
                             type="text"
                             className="form-control"
@@ -180,7 +180,7 @@ export default function UpdateOrder() {
                           />
                         </div>
                         <div className="mb-3">
-                          <label className="form-label text-white">Email</label>
+                          <label className="form-label">Email</label>
                           <input
                             type="email"
                             className="form-control"
@@ -192,7 +192,7 @@ export default function UpdateOrder() {
                           />
                         </div>
                         <div className="mb-3">
-                          <label className="form-label text-white">{"Телефон"}</label>
+                          <label className="form-label">Телефон</label>
                           <input
                             type="tel"
                             className={`form-control ${phoneError ? "is-invalid" : ""}`}
@@ -209,7 +209,7 @@ export default function UpdateOrder() {
                           )}
                         </div>
                         <div className="mb-3">
-                          <label className="form-label text-white">Адрес доставки</label>
+                          <label className="form-label">Адрес доставки</label>
                           <textarea
                             className="form-control"
                             name="address"
@@ -221,7 +221,7 @@ export default function UpdateOrder() {
                           />
                         </div>
                         <div className="mb-3">
-                          <label className="form-label text-white">Комментарий</label>
+                          <label className="form-label">Комментарий</label>
                           <textarea
                             className="form-control"
                             name="comment"
@@ -231,7 +231,7 @@ export default function UpdateOrder() {
                           />
                         </div>
                         <div className="mb-4">
-                          <label className="form-label text-white">Статус</label>
+                          <label className="form-label">Статус</label>
                           <select
                             className="form-select"
                             name="status"
@@ -276,7 +276,7 @@ export default function UpdateOrder() {
                     </>
                   ) : (
                     <>
-                      <h3 className="h4 text-white mb-4">Информация о заказе</h3>
+                      <h3 className="h4 mb-4">Информация о заказе</h3>
                       <div className="order-info">
                         <div className="info-row">
                           <span className="label">Имя:</span>
@@ -287,7 +287,7 @@ export default function UpdateOrder() {
                           <span className="value">{order.email}</span>
                         </div>
                         <div className="info-row">
-                          <span className="label">{"Телефон"}:</span>
+                          <span className="label">Телефон:</span>
                           <span className="value">{order.phone}</span>
                         </div>
                         <div className="info-row">
@@ -312,14 +312,14 @@ export default function UpdateOrder() {
                         </div>
                         <div className="info-row">
                           <span className="label">Создан:</span>
-                          <span className="value text-white-50">
+                          <span className="value opacity-75">
                             {new Date(order.createdAt).toLocaleString('ru-RU')}
                           </span>
                         </div>
                         {order.updatedAt && (
                           <div className="info-row">
                             <span className="label">Обновлен:</span>
-                            <span className="value text-white-50">
+                            <span className="value opacity-75">
                               {new Date(order.updatedAt).toLocaleString('ru-RU')}
                             </span>
                           </div>
@@ -340,23 +340,23 @@ export default function UpdateOrder() {
 
               <div className="col-lg-4">
                 <div className="order-items-card">
-                  <h3 className="h5 text-white mb-4">Товары в заказе</h3>
+                  <h3 className="h5 mb-4">Товары в заказе</h3>
                   <div className="order-items-list">
                     {order.items?.map((item) => (
                       <div key={item.id} className="order-item-summary">
                         <div className="d-flex justify-content-between mb-1">
-                          <span className="text-white">{item.name || item.title}</span>
-                          <span className="text-white-50">x{item.quantity}</span>
+                          <span>{item.name || item.title}</span>
+                          <span className="opacity-75">x{item.quantity}</span>
                         </div>
-                        <div className="text-end text-white-50 small">
+                        <div className="text-end opacity-75 small">
                           {(item.price * item.quantity).toFixed(2)} сом
                         </div>
                       </div>
                     ))}
                   </div>
-                  <div className="order-total mt-4 pt-4 border-top border-success-subtle">
+                  <div className="order-total mt-4 pt-4 border-top">
                     <div className="d-flex justify-content-between align-items-center">
-                      <span className="text-white fw-bold">Итого:</span>
+                      <span className="fw-bold">Итого:</span>
                       <span className="text-success h4 mb-0">{totalPrice.toFixed(2)} сом</span>
                     </div>
                   </div>

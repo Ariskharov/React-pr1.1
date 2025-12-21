@@ -1,17 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Press+Start+2P&display=swap');
+
+:root {
+  --app-bg: #171615;
+  --app-text: #f5f5f5;
+  --panel-bg: #262423;
+  --panel-border: rgba(134, 232, 118, 0.2);
+  --header-bg: #212529;
+  --logo-color: #a8ff6a;
+}
+
+[data-theme='light'] {
+  --app-bg: #f4f1ea;
+  --app-text: #2c2c2c;
+  --panel-bg: #ffffff;
+  --panel-border: rgba(71, 160, 37, 0.3);
+  --header-bg: #ffffff;
+  --logo-color: #198754;
+}
+
 body {
   margin: 0;
   font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
-  background: #171615;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--app-bg);
   min-height: 100vh;
-  color: #f5f5f5;
+  color: var(--app-text);
+  transition: background 0.3s ease, color 0.3s ease;
 }
 
+
+button,
+input,
+select,
+textarea,
 a {
-  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
 }
 
 .glass-panel {
-  background: #262423;
-  border: 1px solid rgba(134, 232, 118, 0.2);
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
   border-radius: 1rem;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }

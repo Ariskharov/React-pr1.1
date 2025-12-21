@@ -29,6 +29,18 @@ export default function BasketList() {
     }
   };
 
+  const productImages = [
+    "/imagn/1-800x800.jpg",
+    "/imagn/11340652-2594464863696730.avif",
+    "/imagn/376261-minecraft-plush-toys.jpg",
+    "/imagn/81PMoblnJYL._SL1500_.jpg",
+    "/imagn/81Tz4mNu4zL._SL1500_.jpg",
+    "/imagn/91irpel8MDL._SL1500_.jpg",
+    "/imagn/a2b23715dda53a3da49bd3bd4bb2d7816351adab.avif",
+    "/imagn/f891729d-d336-4a38-919d-9730a8f08d48.avif",
+    "/imagn/images.jpg"
+  ];
+
   const totalPrice = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
 
   return (
@@ -37,7 +49,7 @@ export default function BasketList() {
         <div className="d-flex align-items-center justify-content-between mb-4">
           <h1 className="h2 text-success fw-bold">Корзина</h1>
           <Link className="btn btn-outline-success" to="/">
-            ← Вернуться к постам
+            ← Вернуться в магазин
           </Link>
         </div>
 
@@ -51,10 +63,10 @@ export default function BasketList() {
         {!isLoading && items.length === 0 && (
           <div className="text-center py-5">
             <div className="basket-empty-card">
-              <h3 className="text-white mb-3">Корзина пуста</h3>
-              <p className="text-white-50 mb-4">Добавьте товары в корзину</p>
+              <h3 className="mb-3">Корзина пуста</h3>
+              <p className="opacity-75 mb-4">Добавьте товары в корзину</p>
               <Link className="btn btn-success btn-lg" to="/">
-                Перейти к постам
+                Перейти в магазин
               </Link>
             </div>
           </div>
@@ -67,9 +79,15 @@ export default function BasketList() {
                 <div className="col-12" key={item.id}>
                   <div className="basket-item-card">
                     <div className="row g-3 align-items-center">
-                      <div className="col-md-6">
-                        <h3 className="h5 text-white mb-2">{item.name || item.title}</h3>
-                        <p className="text-white-50 mb-0">{item.description || item.body}</p>
+                      <div className="col-md-6 d-flex align-items-center gap-3">
+                        <div style={{ width: "80px", height: "80px", overflow: "hidden", background: "#fff", borderRadius: "8px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <img
+                            src={productImages[(item.id - 1) % productImages.length]}
+                            alt={item.name || item.title}
+                            style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                          />
+                        </div>
+                        <h3 className="h5 mb-0">{item.name || item.title}</h3>
                       </div>
                       <div className="col-md-2">
                         <div className="d-flex align-items-center gap-2">
@@ -79,7 +97,7 @@ export default function BasketList() {
                           >
                             -
                           </button>
-                          <span className="text-white fw-bold">{item.quantity}</span>
+                          <span className="fw-bold">{item.quantity}</span>
                           <button
                             className="btn btn-sm btn-outline-success"
                             onClick={() => handleQuantityChange(item.id, item.quantity + 1)}
@@ -92,12 +110,12 @@ export default function BasketList() {
                         <p className="text-success h5 mb-0">
                           {(item.price * item.quantity).toFixed(2)} сом
                         </p>
-                        <small className="text-white-50">{item.price} сом за шт.</small>
+                        <small className="opacity-75">{item.price} сом за шт.</small>
                       </div>
                       <div className="col-md-2 text-end">
                         <Link
                           className="btn btn-sm btn-outline-info me-2"
-                          to={`/basket/${item.id}`}
+                          to={`/post/${item.id}`}
                         >
                           Детали
                         </Link>
@@ -117,8 +135,8 @@ export default function BasketList() {
             <div className="basket-summary-card">
               <div className="row align-items-center">
                 <div className="col-md-8">
-                  <h3 className="h4 text-white mb-0">Итого</h3>
-                  <p className="text-white-50 mb-0">Товаров: {items.length}</p>
+                  <h3 className="h4 mb-0">Итого</h3>
+                  <p className="opacity-75 mb-0">Товаров: {items.length}</p>
                 </div>
                 <div className="col-md-4 text-end">
                   <p className="h3 text-success mb-2">{totalPrice.toFixed(2)} сом</p>

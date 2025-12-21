@@ -19,11 +19,11 @@ export default function CreateOrder() {
   const validatePhone = (phone) => {
     const phoneRegex = /^\+996\d{9}$/;
     const cleanedPhone = phone.replace(/\s|-/g, "");
-    
+
     if (!phoneRegex.test(cleanedPhone)) {
       return "Номер должен быть в формате +996 XXX XX-XX-XX";
     }
-    
+
     return "";
   };
 
@@ -38,32 +38,32 @@ export default function CreateOrder() {
 
   const handleChange = (e) => {
     let value = e.target.value;
-    
+
     if (e.target.name === "phone") {
       if (!value.startsWith("+996")) {
         value = "+996";
       }
-      
+
       const prefix = "+996";
       const afterPrefix = value.substring(4);
       const digitsOnly = afterPrefix.replace(/\D/g, "");
-      
+
       if (digitsOnly.length <= 9) {
         value = prefix + digitsOnly;
       } else {
         value = prefix + digitsOnly.substring(0, 9);
       }
-      
+
       if (value.length < 4) {
         value = "+996";
       }
     }
-    
+
     setFormData({
       ...formData,
       [e.target.name]: value
     });
-    
+
     if (e.target.name === "phone") {
       const error = validatePhone(value);
       setPhoneError(error);
@@ -72,7 +72,7 @@ export default function CreateOrder() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    
+
     if (!formData.customerName || !formData.email || !formData.address) {
       alert("Пожалуйста, заполните все обязательные поля");
       return;
@@ -86,7 +86,7 @@ export default function CreateOrder() {
     }
 
     setIsSubmitting(true);
-    
+
     setTimeout(() => {
       const order = createOrder(formData);
       setIsSubmitting(false);
@@ -104,7 +104,7 @@ export default function CreateOrder() {
           <div className="col-lg-10">
             <div className="d-flex justify-content-between align-items-center mb-4">
               <h1 className="h2 text-success fw-bold">Оформление заказа</h1>
-              <Link className="btn btn-outline-light" to="/basket">
+              <Link className="btn btn-outline-success" to="/basket">
                 ← Вернуться в корзину
               </Link>
             </div>
@@ -112,10 +112,10 @@ export default function CreateOrder() {
             <div className="row g-4">
               <div className="col-lg-8">
                 <div className="order-form-card">
-                  <h3 className="h4 text-white mb-4">Данные получателя</h3>
+                  <h3 className="h4 mb-4">Данные получателя</h3>
                   <form onSubmit={handleSubmit}>
                     <div className="mb-3">
-                      <label className="form-label text-white">Имя *</label>
+                      <label className="form-label">Имя *</label>
                       <input
                         type="text"
                         className="form-control"
@@ -127,7 +127,7 @@ export default function CreateOrder() {
                       />
                     </div>
                     <div className="mb-3">
-                      <label className="form-label text-white">Email *</label>
+                      <label className="form-label">Email *</label>
                       <input
                         type="email"
                         className="form-control"
@@ -139,7 +139,7 @@ export default function CreateOrder() {
                       />
                     </div>
                     <div className="mb-3">
-                      <label className="form-label text-white">{"Телефон"} *</label>
+                      <label className="form-label">Телефон *</label>
                       <input
                         type="tel"
                         className={`form-control ${phoneError ? "is-invalid" : ""}`}
@@ -156,7 +156,7 @@ export default function CreateOrder() {
                       )}
                     </div>
                     <div className="mb-3">
-                      <label className="form-label text-white">Адрес доставки *</label>
+                      <label className="form-label">Адрес доставки *</label>
                       <textarea
                         className="form-control"
                         name="address"
@@ -168,7 +168,7 @@ export default function CreateOrder() {
                       />
                     </div>
                     <div className="mb-4">
-                      <label className="form-label text-white">Комментарий</label>
+                      <label className="form-label">Комментарий</label>
                       <textarea
                         className="form-control"
                         name="comment"
@@ -191,23 +191,23 @@ export default function CreateOrder() {
 
               <div className="col-lg-4">
                 <div className="order-summary-card">
-                  <h3 className="h5 text-white mb-4">Ваш заказ</h3>
+                  <h3 className="h5 mb-4">Ваш заказ</h3>
                   <div className="order-items-list">
                     {items.map((item) => (
                       <div key={item.id} className="order-item-summary">
                         <div className="d-flex justify-content-between mb-1">
-                          <span className="text-white">{item.name || item.title}</span>
-                          <span className="text-white-50">x{item.quantity}</span>
+                          <span>{item.name || item.title}</span>
+                          <span className="opacity-75">x{item.quantity}</span>
                         </div>
-                        <div className="text-end text-white-50 small">
+                        <div className="text-end opacity-75 small">
                           {(item.price * item.quantity).toFixed(2)} сом
                         </div>
                       </div>
                     ))}
                   </div>
-                  <div className="order-total mt-4 pt-4 border-top border-success-subtle">
+                  <div className="order-total mt-4 pt-4 border-top">
                     <div className="d-flex justify-content-between align-items-center">
-                      <span className="text-white fw-bold">Итого:</span>
+                      <span className="fw-bold">Итого:</span>
                       <span className="text-success h4 mb-0">{totalPrice.toFixed(2)} сом</span>
                     </div>
                   </div>

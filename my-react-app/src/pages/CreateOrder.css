@@ -3,36 +3,39 @@
 }
 
 .order-form-card {
-  background: #262423;
+  background: var(--panel-bg);
   border-radius: 1.5rem;
-  border: 1px solid rgba(140, 255, 99, 0.25);
-  box-shadow: 0 15px 35px rgba(8, 25, 4, 0.55);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
   padding: 2.5rem;
+  transition: background 0.3s ease;
 }
 
 .order-form-card .form-control,
 .order-form-card .form-select {
-  background: rgba(0, 0, 0, 0.3);
-  border: 1px solid rgba(140, 255, 99, 0.2);
-  color: #ffffff;
+  background: var(--app-bg);
+  border: 1px solid var(--panel-border);
+  color: var(--app-text);
+  transition: all 0.2s ease;
 }
 
 .order-form-card .form-control:focus,
 .order-form-card .form-select:focus {
-  background: rgba(0, 0, 0, 0.4);
-  border-color: rgba(140, 255, 99, 0.5);
-  color: #ffffff;
-  box-shadow: 0 0 0 0.2rem rgba(140, 255, 99, 0.25);
+  background: var(--app-bg);
+  border-color: #198754;
+  color: var(--app-text);
+  box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.25);
 }
 
 .order-summary-card {
-  background: #262423;
+  background: var(--panel-bg);
   border-radius: 1.5rem;
-  border: 1px solid rgba(140, 255, 99, 0.25);
-  box-shadow: 0 15px 35px rgba(8, 25, 4, 0.55);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
   padding: 2rem;
   position: sticky;
   top: 2rem;
+  transition: background 0.3s ease;
 }
 
 .order-items-list {
@@ -42,7 +45,7 @@
 
 .order-item-summary {
   padding: 1rem 0;
-  border-bottom: 1px solid rgba(140, 255, 99, 0.1);
+  border-bottom: 1px solid var(--panel-border);
 }
 
 .order-item-summary:last-child {
@@ -50,6 +53,5 @@
 }
 
 .order-total {
-  border-top: 2px solid rgba(140, 255, 99, 0.3) !important;
+  border-top: 2px solid var(--panel-border) !important;
 }
-

@@ -1,15 +1,48 @@
 import { NavLink, Outlet } from "react-router-dom";
+import { useState, useEffect } from "react";
 import "./Layout.css";
 
 export default function Layout() {
+  const [theme, setTheme] = useState(localStorage.getItem("theme") || "dark");
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY < 10) {
+        setIsVisible(true);
+      } else if (currentScrollY > lastScrollY) {
+        setIsVisible(false);
+      } else {
+        setIsVisible(true);
+      }
+
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
+  const toggleTheme = () => {
+    setTheme(theme === "dark" ? "light" : "dark");
+  };
+
   return (
     <div className="app-shell d-flex flex-column min-vh-100">
-      <header className="bg-dark border-bottom border-success-subtle shadow-sm">
+      <header className={`border-bottom shadow-sm ${!isVisible ? "header-hidden" : ""}`}>
         <div className="container py-3 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
           <NavLink className="navbar-brand text-uppercase fw-bold letter-spacing minecraft-logo" to="/">
             Minecraft Hub
           </NavLink>
-          <nav className="d-flex gap-3">
+          <nav className="d-flex align-items-center gap-3">
             <NavLink
               className="btn btn-outline-success fw-semibold px-4"
               to="/orders"
@@ -22,22 +55,13 @@ export default function Layout() {
             >
               🛒 Корзина
             </NavLink>
-            <a
-              className="btn btn-success fw-semibold px-4 play-btn-header"
-              href="https://classic.minecraft.net/"
-              target="_blank"
-              rel="noreferrer"
+            <button
+              className="theme-toggle-btn"
+              onClick={toggleTheme}
+              title={theme === "dark" ? "Переключить на светлую тему" : "Переключить на темную тему"}
             >
-              Играть
-            </a>
-            <a
-              className="btn btn-success fw-semibold px-4 play-btn-header"
-              href="/deepseek_html_20251205_adfee8 (3).html"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Играть js
-            </a>
+              {theme === "dark" ? "☀️" : "🌙"}
+            </button>
           </nav>
         </div>
       </header>
@@ -46,12 +70,12 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <footer className="bg-dark text-white-50 py-4 mt-auto">
-        <div className="container d-flex flex-column flex-md-row justify-content-between gap-3">
+      <footer className="footer-theme py-4 mt-auto">
+        <div className="container d-flex flex-column flex-md-row justify-content-between gap-3 text-center text-md-start">
           <p className="mb-0">
-            © {new Date().getFullYear()} Minecraft Hub — фанатский портал о кубическом мире.
+            © {new Date().getFullYear()} Minecraft Hub — ваш гид в мире коллекционного мерча и подарков.
           </p>
-          <p className="mb-0">Следи за биомами, строй креативно и делись историями!</p>
+          <p className="mb-0">Лучшие подборки LEGO, книг и мягких игрушек для строителей любого возраста!</p>
         </div>
       </footer>
     </div>
