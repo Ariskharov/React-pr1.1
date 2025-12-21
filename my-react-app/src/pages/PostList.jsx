@@ -1,12 +1,15 @@
 import { useMemo, useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./PostList.css";
 import minecraftPosts from "./minecraftPosts.json";
 import { addToBasket } from "../services/basketApi";
+import { useAuth } from "../context/AuthContext";
 
 export default function PostList() {
   const [posts, setPosts] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const { user } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
 
@@ -33,6 +36,12 @@ export default function PostList() {
   ];
 
   const handleAddToBasket = (post) => {
+    if (!user) {
+      alert("Чтобы сделать заказ, необходимо зарегистрироваться или войти в систему!");
+      navigate('/login');
+      return;
+    }
+
     const item = {
       id: post.id,
       name: post.title,
@@ -40,7 +49,7 @@ export default function PostList() {
       price: post.price,
       quantity: 1
     };
-    addToBasket(item);
+    addToBasket(item, user.email);
     alert("Товар добавлен в корзину!");
   };
 

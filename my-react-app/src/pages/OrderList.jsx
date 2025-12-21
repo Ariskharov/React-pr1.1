@@ -2,24 +2,30 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./OrderList.css";
 import { getOrders, deleteOrder } from "../services/basketApi";
+import { useAuth } from "../context/AuthContext";
 
 export default function OrderList() {
   const [orders, setOrders] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const { user } = useAuth();
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      const allOrders = getOrders();
-      setOrders(allOrders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
+      if (user) {
+        const allOrders = getOrders(user.email);
+        setOrders(allOrders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
+      } else {
+        setOrders([]);
+      }
       setIsLoading(false);
     }, 300);
     return () => clearTimeout(timer);
-  }, []);
+  }, [user]);
 
   const handleDelete = (id) => {
     if (window.confirm("Вы уверены, что хотите отменить этот заказ?")) {
-      deleteOrder(id);
-      const updatedOrders = getOrders();
+      deleteOrder(id, user.email);
+      const updatedOrders = getOrders(user.email);
       setOrders(updatedOrders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)));
       alert("Заказ отменен");
     }

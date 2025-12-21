@@ -2,30 +2,43 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./BasketList.css";
 import { getBasketItems, removeFromBasket, updateBasketItem } from "../services/basketApi";
+import { useAuth } from "../context/AuthContext";
 
 export default function BasketList() {
   const [items, setItems] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [discount, setDiscount] = useState(0);
+  const [appliedDiscount, setAppliedDiscount] = useState(0);
+  const { user } = useAuth();
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setItems(getBasketItems());
+      if (user) {
+        setItems(getBasketItems(user.email));
+        // Check for discount
+        const storedDiscount = localStorage.getItem(`discount_${user.email}`);
+        if (storedDiscount) {
+          setDiscount(parseInt(storedDiscount, 10));
+        }
+      } else {
+        setItems([]);
+      }
       setIsLoading(false);
     }, 300);
     return () => clearTimeout(timer);
-  }, []);
+  }, [user]);
 
   const handleRemove = (id) => {
     if (window.confirm("Удалить товар из корзины?")) {
-      removeFromBasket(id);
-      setItems(getBasketItems());
+      removeFromBasket(id, user.email);
+      setItems(getBasketItems(user.email));
     }
   };
 
   const handleQuantityChange = (id, newQuantity) => {
     if (newQuantity > 0) {
-      updateBasketItem(id, { quantity: newQuantity });
-      setItems(getBasketItems());
+      updateBasketItem(id, { quantity: newQuantity }, user.email);
+      setItems(getBasketItems(user.email));
     }
   };
 
@@ -41,7 +54,8 @@ export default function BasketList() {
     "/imagn/images.jpg"
   ];
 
-  const totalPrice = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const subtotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const finalPrice = subtotal - (subtotal * appliedDiscount / 100);
 
   return (
     <div className="basket-list-page">
@@ -79,6 +93,7 @@ export default function BasketList() {
                 <div className="col-12" key={item.id}>
                   <div className="basket-item-card">
                     <div className="row g-3 align-items-center">
+                      {/* ... existing item render ... */}
                       <div className="col-md-6 d-flex align-items-center gap-3">
                         <div style={{ width: "80px", height: "80px", overflow: "hidden", background: "#fff", borderRadius: "8px", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
                           <img
@@ -134,13 +149,39 @@ export default function BasketList() {
 
             <div className="basket-summary-card">
               <div className="row align-items-center">
-                <div className="col-md-8">
-                  <h3 className="h4 mb-0">Итого</h3>
+                <div className="col-md-6">
+                  <h3 className="h4 mb-2">Итого</h3>
                   <p className="opacity-75 mb-0">Товаров: {items.length}</p>
                 </div>
-                <div className="col-md-4 text-end">
-                  <p className="h3 text-success mb-2">{totalPrice.toFixed(2)} сом</p>
-                  <Link className="btn btn-success btn-lg w-100" to="/create-order">
+                <div className="col-md-6 text-end">
+                  {appliedDiscount > 0 && (
+                    <div className="mb-2 text-warning fw-bold">
+                      Применена скидка {appliedDiscount}%!
+                    </div>
+                  )}
+                  {discount > 0 && appliedDiscount === 0 && (
+                    <button
+                      className="btn btn-warning btn-sm mb-3"
+                      onClick={() => setAppliedDiscount(discount)}
+                    >
+                      Применить скидку {discount}%
+                    </button>
+                  )}
+
+                  {appliedDiscount > 0 ? (
+                    <>
+                      <p className="text-decoration-line-through text-muted mb-0">{subtotal.toFixed(2)} сом</p>
+                      <p className="h3 text-success mb-2">{finalPrice.toFixed(2)} сом</p>
+                    </>
+                  ) : (
+                    <p className="h3 text-success mb-2">{subtotal.toFixed(2)} сом</p>
+                  )}
+
+                  <Link
+                    className="btn btn-success btn-lg w-100"
+                    to="/create-order"
+                    state={{ discount: appliedDiscount, subtotal: subtotal, finalPrice: finalPrice }}
+                  >
                     Оформить заказ
                   </Link>
                 </div>

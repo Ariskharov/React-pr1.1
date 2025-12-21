@@ -1,13 +1,16 @@
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import "./PostDetail.css";
 import minecraftPosts from "./minecraftPosts.json";
 import { addToBasket } from "../services/basketApi";
+import { useAuth } from "../context/AuthContext";
 
 export default function PostDetail() {
   const { id } = useParams();
   const numericId = Number(id);
   const [postEntry, setPostEntry] = useState(null);
+  const { user } = useAuth();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -47,6 +50,12 @@ export default function PostDetail() {
   const nextId = Number(id) >= totalPosts ? 1 : Number(id) + 1;
 
   const handleAddToBasket = () => {
+    if (!user) {
+      alert("Чтобы сделать заказ, необходимо зарегистрироваться или войти в систему!");
+      navigate('/login');
+      return;
+    }
+
     const item = {
       id: postEntry.id,
       name: postEntry.title,
@@ -54,7 +63,7 @@ export default function PostDetail() {
       price: postEntry.price,
       quantity: 1
     };
-    addToBasket(item);
+    addToBasket(item, user.email);
     alert("Товар добавлен в корзину!");
   };
 

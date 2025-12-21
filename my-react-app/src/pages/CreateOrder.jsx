@@ -1,11 +1,15 @@
 import { useState, useEffect } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link, useLocation } from "react-router-dom";
 import "./CreateOrder.css";
 import { getBasketItems, createOrder } from "../services/basketApi";
+import { useAuth } from "../context/AuthContext";
 
 export default function CreateOrder() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { discount, subtotal, finalPrice } = location.state || {}; // Get passed state
   const [items, setItems] = useState([]);
+  const { user } = useAuth();
   const [formData, setFormData] = useState({
     customerName: "",
     email: "",
@@ -28,13 +32,26 @@ export default function CreateOrder() {
   };
 
   useEffect(() => {
-    const basketItems = getBasketItems();
+    if (!user) {
+      navigate("/login");
+      return;
+    }
+    const basketItems = getBasketItems(user.email);
     if (basketItems.length === 0) {
       navigate("/basket");
       return;
     }
     setItems(basketItems);
-  }, [navigate]);
+
+    // Auto-fill user data if available? 
+    // Let's at least prefill email and name from auth context if not set
+    setFormData(prev => ({
+      ...prev,
+      email: user.email,
+      customerName: user.name || ""
+    }));
+
+  }, [navigate, user]);
 
   const handleChange = (e) => {
     let value = e.target.value;
@@ -88,7 +105,17 @@ export default function CreateOrder() {
     setIsSubmitting(true);
 
     setTimeout(() => {
-      const order = createOrder(formData);
+      const orderData = {
+        ...formData,
+        discountApplied: discount || 0,
+        totalPrice: finalPrice || items.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+      };
+
+      const order = createOrder(orderData, user.email);
+
+      // Clear used discount
+      localStorage.removeItem(`discount_${user.email}`);
+
       setIsSubmitting(false);
       alert(`Заказ #${order.id} успешно создан!`);
       navigate(`/orders`);
@@ -206,9 +233,21 @@ export default function CreateOrder() {
                     ))}
                   </div>
                   <div className="order-total mt-4 pt-4 border-top">
+                    <div className="d-flex justify-content-between align-items-center mb-2">
+                      <span>Подытог:</span>
+                      <span>{(subtotal || totalPrice).toFixed(2)} сом</span>
+                    </div>
+                    {discount > 0 && (
+                      <div className="d-flex justify-content-between align-items-center mb-2 text-success">
+                        <span>Скидка ({discount}%):</span>
+                        <span>- {((subtotal || totalPrice) * discount / 100).toFixed(2)} сом</span>
+                      </div>
+                    )}
                     <div className="d-flex justify-content-between align-items-center">
-                      <span className="fw-bold">Итого:</span>
-                      <span className="text-success h4 mb-0">{totalPrice.toFixed(2)} сом</span>
+                      <span className="fw-bold fs-5">Итого к оплате:</span>
+                      <span className="text-success h4 mb-0 fw-bold">
+                        {(finalPrice || totalPrice).toFixed(2)} сом
+                      </span>
                     </div>
                   </div>
                 </div>

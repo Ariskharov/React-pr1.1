@@ -2,10 +2,12 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import "./UpdateOrder.css";
 import { getOrderById, updateOrder, deleteOrder } from "../services/basketApi";
+import { useAuth } from "../context/AuthContext";
 
 export default function UpdateOrder() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { user } = useAuth();
   const [order, setOrder] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isEditing, setIsEditing] = useState(false);
@@ -33,22 +35,24 @@ export default function UpdateOrder() {
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      const found = getOrderById(id);
-      if (found) {
-        setOrder(found);
-        setFormData({
-          customerName: found.customerName || "",
-          email: found.email || "",
-          phone: found.phone && found.phone.startsWith("+996") ? found.phone : "+996",
-          address: found.address || "",
-          comment: found.comment || "",
-          status: found.status || "pending"
-        });
+      if (user) {
+        const found = getOrderById(id, user.email);
+        if (found) {
+          setOrder(found);
+          setFormData({
+            customerName: found.customerName || "",
+            email: found.email || "",
+            phone: found.phone && found.phone.startsWith("+996") ? found.phone : "+996",
+            address: found.address || "",
+            comment: found.comment || "",
+            status: found.status || "pending"
+          });
+        }
       }
       setIsLoading(false);
     }, 300);
     return () => clearTimeout(timer);
-  }, [id]);
+  }, [id, user]);
 
   const handleChange = (e) => {
     let value = e.target.value;
@@ -97,10 +101,10 @@ export default function UpdateOrder() {
     setIsSubmitting(true);
 
     setTimeout(() => {
-      updateOrder(Number(id), formData);
+      updateOrder(Number(id), formData, user.email);
       setIsSubmitting(false);
       setIsEditing(false);
-      const updated = getOrderById(id);
+      const updated = getOrderById(id, user.email);
       setOrder(updated);
       alert("Заказ успешно обновлен!");
     }, 500);
@@ -108,7 +112,7 @@ export default function UpdateOrder() {
 
   const handleDelete = () => {
     if (window.confirm("Вы уверены, что хотите удалить этот заказ?")) {
-      deleteOrder(Number(id));
+      deleteOrder(Number(id), user.email);
       alert("Заказ удален");
       navigate("/basket");
     }

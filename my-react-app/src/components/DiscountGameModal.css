@@ -1,0 +1,199 @@
+.game-modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1050;
+    backdrop-filter: blur(5px);
+}
+
+.game-modal-content {
+    background: var(--panel-bg);
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 95%;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    animation: modalFadeIn 0.3s ease-out;
+    color: var(--app-text);
+    border: 1px solid var(--panel-border);
+}
+
+@keyframes modalFadeIn {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    grid-auto-rows: 1fr;
+    /* Force rows to match if aspect-ratio fails, but aspect-ratio is safer if supported */
+    gap: 4px;
+    background: rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px auto;
+    width: 100%;
+    /* Check for aspect-ratio support or provide fallback */
+    aspect-ratio: 1 / 1;
+    height: auto;
+    /* Allow it to grow */
+}
+
+.mini-block {
+    position: relative;
+    width: 100%;
+    padding-top: 100%;
+    /* Classic aspect-ratio hack: height = width */
+    background: linear-gradient(135deg, var(--logo-color), var(--panel-border));
+    border-radius: 2px;
+    cursor: pointer;
+    box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.2), inset -2px -2px 0 rgba(0, 0, 0, 0.1);
+    transition: transform 0.1s;
+    border: 1px solid var(--panel-border);
+}
+
+.mini-block-content {
+    /* Optional inner for content if needed, but we don't use content heavily unless broken */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.mini-block:hover {
+    transform: scale(1.1);
+    z-index: 2;
+}
+
+.mini-block:active {
+    transform: scale(0.9);
+}
+
+.mini-block.broken {
+    background: rgba(0, 0, 0, 0.1);
+    box-shadow: none;
+    border: none;
+    cursor: default;
+    pointer-events: none;
+    animation: breakBlock 0.2s forwards;
+}
+
+.mini-reward {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--logo-color);
+    animation: floatUp 0.5s ease-out forwards;
+    white-space: nowrap;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes breakBlock {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.2) rotate(10deg);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 0;
+    }
+
+    50% {
+        transform: translate(-50%, -80%) scale(1.5);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -120%) scale(1);
+        opacity: 0;
+    }
+}
+
+.game-intro h3 {
+    font-family: 'Press Start 2P', cursive;
+    color: var(--logo-color);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.text-app-text {
+    color: var(--app-text);
+}
+
+.tap-progress {
+    margin-top: 20px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    color: var(--app-text);
+    opacity: 0.8;
+}
+
+.discount-reveal {
+    font-size: 3rem;
+    font-weight: bold;
+    color: var(--logo-color);
+    animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--app-text);
+    opacity: 0.5;
+    transition: opacity 0.2s;
+}
+
+.close-btn:hover {
+    opacity: 1;
+    color: var(--logo-color);
+}
