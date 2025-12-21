@@ -88,7 +88,7 @@ export default function DiscountGameModal({ onClose }) {
           <div className="game-intro">
             <h3>GRID BREAKER</h3>
             <p className="mb-4">Разбей как можно больше блоков за 10 секунд!<br />Блоки покраснеют, когда время выйдет!</p>
-            <button className="btn btn-primary btn-lg px-5 py-3 fw-bold" onClick={startGame}>
+            <button className="btn btn-success btn-lg px-5 py-3 fw-bold" onClick={startGame}>
               НАЧАТЬ
             </button>
           </div>

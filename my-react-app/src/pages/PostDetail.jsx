@@ -123,7 +123,7 @@ export default function PostDetail() {
                 ← Вернуться к покупкам
               </Link>
               <button className="btn btn-success" onClick={handleAddToBasket}>
-                🛒 Добавить в корзину
+                Добавить в корзину
               </button>
             </div>
           </div>

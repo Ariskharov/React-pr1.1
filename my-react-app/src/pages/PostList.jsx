@@ -55,12 +55,12 @@ export default function PostList() {
 
   return (
     <div className="post-list-page">
-      <section className="hero-section text-center py-5 mb-4" style={{ color: 'var(--app-text)' }}>
+      <section className="hero-section text-center py-5 mb-4">
         <div className="container">
           <h1 className="display-5 fw-bold mb-3">
             Собери свою легенду в реальном мире
           </h1>
-          <p className="lead mx-auto hero-subtitle" style={{ opacity: 0.7 }}>
+          <p className="lead mx-auto hero-subtitle">
             Лучшие товары для истинных фанатов: редкие наборы LEGO, качественный плюшевый мерч и
             коллекционные книги. Добавь частичку Minecraft в свой реальный мир!
           </p>
@@ -100,12 +100,11 @@ export default function PostList() {
             {curatedPosts.map((post, index) => (
               <div className="col-sm-6 col-lg-4" key={post.id}>
                 <article className="card h-100 minecraft-card border-0 shadow">
-                  <div className="card-img-top" style={{ height: "200px", overflow: "hidden", background: "#fff", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <div className="card-img-top product-image-wrapper">
                     <img
                       src={productImages[index % productImages.length]}
                       alt={post.title}
-                      className="w-100 h-100"
-                      style={{ objectFit: "contain" }}
+                      className="product-image"
                     />
                   </div>
                   <div className="card-body d-flex flex-column">
@@ -131,7 +130,7 @@ export default function PostList() {
                           onClick={() => handleAddToBasket(post)}
                           title="Добавить в корзину"
                         >
-                          🛒
+                          Купить
                         </button>
                       </div>
                     </div>

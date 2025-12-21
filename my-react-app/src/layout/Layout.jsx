@@ -50,15 +50,21 @@ export default function Layout() {
               <>
                 <NavLink
                   className="btn btn-outline-success fw-semibold px-3"
+                  to="/shop"
+                >
+                  Магазин
+                </NavLink>
+                <NavLink
+                  className="btn btn-outline-success fw-semibold px-3"
                   to="/orders"
                 >
-                  📦 Заказы
+                  Заказы
                 </NavLink>
                 <NavLink
                   className="btn btn-outline-success fw-semibold px-3"
                   to="/basket"
                 >
-                  🛒 Корзина
+                  Корзина
                 </NavLink>
                 <button
                   className="btn btn-warning fw-bold px-3 ms-2"
@@ -83,13 +89,13 @@ export default function Layout() {
             {!user ? (
               <div className="d-flex gap-2">
                 <NavLink
-                  className="btn btn-outline-primary fw-semibold px-3"
+                  className="btn btn-outline-success fw-bold px-3"
                   to="/login"
                 >
                   Войти
                 </NavLink>
                 <NavLink
-                  className="btn btn-primary fw-semibold px-3"
+                  className="btn btn-success fw-bold px-3"
                   to="/register"
                 >
                   Регистрация
@@ -126,10 +132,21 @@ export default function Layout() {
 
       <footer className="footer-theme py-4 mt-auto">
         <div className="container d-flex flex-column flex-md-row justify-content-between gap-3 text-center text-md-start">
-          <p className="mb-0">
-            © {new Date().getFullYear()} Minecraft Hub — ваш гид в мире коллекционного мерча и подарков.
-          </p>
-          <p className="mb-0">Лучшие подборки LEGO, книг и мягких игрушек для строителей любого возраста!</p>
+          <div className="d-flex flex-column gap-1">
+            <p className="mb-0 fw-bold">Навигация:</p>
+            <div className="d-flex gap-3 justify-content-center justify-content-md-start">
+              <NavLink to="/" className="text-decoration-none text-success">Главная</NavLink>
+              <NavLink to="/shop" className="text-decoration-none text-success">Магазин</NavLink>
+              <NavLink to="/about" className="text-decoration-none text-success">О нас</NavLink>
+              <NavLink to="/contacts" className="text-decoration-none text-success">Контакты</NavLink>
+            </div>
+          </div>
+          <div className="text-md-end">
+            <p className="mb-0">
+              © {new Date().getFullYear()} Minecraft Hub — ваш гид в мире коллекционного мерча.
+            </p>
+            <p className="mb-0 opacity-75 small">Лучшие подборки LEGO и игрушек для строителей!</p>
+          </div>
         </div>
       </footer>
     </div>

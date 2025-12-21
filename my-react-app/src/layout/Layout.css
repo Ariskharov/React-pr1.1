@@ -72,3 +72,153 @@ header .nav-link :hover {
   transition: background 0.3s ease, color 0.3s ease;
   opacity: 0.8;
 }
+
+/* Minecraft Button Theming */
+.btn-success,
+.btn-outline-success,
+.btn-danger,
+.btn-outline-danger,
+.btn-warning,
+.btn-outline-warning,
+.btn-primary,
+.btn-outline-primary,
+.btn-secondary,
+.btn-outline-secondary,
+.btn-info,
+.btn-outline-info {
+  border-radius: 0 !important;
+  border-width: 3px !important;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.2s ease;
+  font-family: 'Press Start 2P', cursive;
+  font-size: 0.75rem;
+  padding: 12px 20px;
+  font-weight: bold;
+}
+
+/* Success / Primary (Green) */
+.btn-success,
+.btn-primary {
+  background-color: var(--logo-color);
+  border-color: #388e3c;
+  color: #171615 !important;
+}
+
+.btn-success:hover,
+.btn-primary:hover {
+  background-color: #8ed654;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0px #388e3c;
+}
+
+.btn-outline-success,
+.btn-outline-primary {
+  border-color: var(--logo-color);
+  color: var(--logo-color);
+  background: transparent;
+}
+
+.btn-outline-success:hover,
+.btn-outline-primary:hover {
+  background-color: var(--logo-color);
+  color: #171615 !important;
+}
+
+/* Danger (Red) */
+.btn-danger {
+  background-color: #ff5555;
+  border-color: #aa0000;
+  color: #fff !important;
+}
+
+.btn-danger:hover {
+  background-color: #ff7777;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0px #aa0000;
+}
+
+.btn-outline-danger {
+  border-color: #ff5555;
+  color: #ff5555;
+  background: transparent;
+}
+
+.btn-outline-danger:hover {
+  background-color: #ff5555;
+  color: #fff !important;
+}
+
+/* Secondary (Stone Gray) */
+.btn-secondary {
+  background-color: #9e9e9e;
+  border-color: #616161;
+  color: #171615 !important;
+}
+
+.btn-secondary:hover {
+  background-color: #bdbdbd;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0px #616161;
+}
+
+.btn-outline-secondary {
+  border-color: #9e9e9e;
+  color: #9e9e9e;
+  background: transparent;
+}
+
+.btn-outline-secondary:hover {
+  background-color: #9e9e9e;
+  color: #171615 !important;
+}
+
+/* Small Button Fixes */
+.btn-sm {
+  padding: 8px 14px !important;
+  font-size: 0.65rem !important;
+  border-width: 2px !important;
+}
+
+/* Info (Diamond Blue/Cyan) */
+.btn-info {
+  background-color: #00d4ff;
+  border-color: #008ba3;
+  color: #171615 !important;
+}
+
+.btn-info:hover {
+  background-color: #33e0ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0px #008ba3;
+}
+
+.btn-outline-info {
+  border-color: #00acc1;
+  color: #00acc1;
+  background: transparent;
+  font-weight: 900;
+}
+
+.btn-outline-info:hover {
+  background-color: #00acc1;
+  color: #171615 !important;
+}
+
+[data-theme='light'] .btn-outline-info {
+  border-color: #007c91;
+  color: #007c91;
+}
+
+[data-theme='light'] .btn-outline-info:hover {
+  background-color: #007c91;
+  color: #ffffff !important;
+}
+
+/* Ensure all links with .btn class behave as Minecraft buttons */
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}

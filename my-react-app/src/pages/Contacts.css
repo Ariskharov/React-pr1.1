@@ -1,0 +1,31 @@
+.contacts-page {
+    background-color: var(--app-bg);
+    color: var(--app-text);
+    min-height: 80vh;
+}
+
+.contact-info-card,
+.contact-form-card {
+    background: var(--panel-bg);
+    border: 4px solid var(--panel-border);
+    border-radius: 1rem;
+}
+
+.contact-info-card h3,
+.contact-form-card h3 {
+    color: var(--logo-color);
+    font-weight: bold;
+}
+
+.form-control {
+    background-color: var(--app-bg);
+    border: 2px solid var(--panel-border);
+    color: var(--app-text);
+}
+
+.form-control:focus {
+    background-color: var(--panel-bg);
+    border-color: var(--logo-color);
+    color: var(--app-text);
+    box-shadow: none;
+}

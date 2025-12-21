@@ -1,0 +1,44 @@
+.home-page {
+    background-color: var(--app-bg);
+    color: var(--app-text);
+}
+
+.hero-banner {
+    background: linear-gradient(var(--hero-overlay, rgba(0, 0, 0, 0.6)), var(--hero-overlay, rgba(0, 0, 0, 0.6))), url('https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=2070&auto=format&fit=crop') center/cover;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    color: var(--hero-text, #fff);
+    transition: all 0.3s ease;
+}
+
+[data-theme='light'] .hero-banner {
+    --hero-overlay: rgba(255, 255, 255, 0.4);
+    --hero-text: var(--app-text);
+}
+
+.minecraft-title {
+    text-shadow: 4px 4px 0px #3f3f3f;
+    letter-spacing: 2px;
+}
+
+.feature-card {
+    background: var(--panel-bg);
+    border: 4px solid var(--panel-border);
+    transition: transform 0.3s ease;
+    height: 100%;
+    border-radius: 1rem;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+}
+
+.feature-icon {
+    font-size: 3rem;
+}
+
+.feature-card h3 {
+    color: var(--logo-color);
+    font-weight: bold;
+}
